@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Shades</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f8fafc;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.1);width:100%;max-width:400px}
+h2{text-align:center;margin-bottom:15px;color:#0f172a}
+input[type=color]{width:100%;height:50px;border:none;cursor:pointer;border-radius:8px}
+.grid{display:grid;grid-template-columns:1fr;gap:6px;margin-top:15px}
+.swatch{height:40px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-size:13px;color:white;text-shadow:0 1px 2px rgba(0,0,0,0.5);cursor:pointer;transition:0.2s}
+.swatch:hover{transform:scaleX(1.02)}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>🌈 Shade Generator</h2>
+  <input type="color" id="base" value="#3b82f6">
+  <div class="grid" id="shades"></div>
+</div>
+<script>
+function hexToRgb(h){const b=parseInt(h.slice(1),16);return[(b>>16)&255,(b>>8)&255,b&255]}
+function rgbToHex(r,g,b){return'#'+[r,g,b].map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join('')}
+function generate(){
+  const [r,g,b]=hexToRgb(document.getElementById('base').value);
+  let html='';
+  for(let i=-5;i<=5;i++){
+    const f=1+(i*0.1);
+    const nr=Math.min(255,r*f), ng=Math.min(255,g*f), nb=Math.min(255,b*f);
+    const hex=rgbToHex(nr,ng,nb);
+    html+=`<div class="swatch" style="background:${hex}" onclick="copy('${hex}')">${hex}</div>`;
+  }
+  document.getElementById('shades').innerHTML=html;
+}
+function copy(hex){navigator.clipboard.writeText(hex);alert(hex+' nusxalandi!')}
+document.getElementById('base').addEventListener('input',generate);
+generate();
+</script>
+</body>
+</html>
